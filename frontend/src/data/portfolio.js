@@ -1,302 +1,323 @@
-import gameSellingImg from '../assets/images/project-img/gameselling.png';
-import whatsapp from '../assets/images/project-img/whatapp.png';
-import portfolioImg from '../assets/images/project-img/portfolio.png';
-import weatherImg from '../assets/images/project-img/weather.png';
-import movie from '../assets/images/project-img/movie.png';
-import shopping from '../assets/images/project-img/shopping.png';
-import game from '../assets/images/project-img/game.png';
 import cricketImg from '../assets/images/project-img/cricketImg.png';
+import gameImg from '../assets/images/project-img/game.png';
+import gameSellingImg from '../assets/images/project-img/gameselling.png';
+import movieImg from '../assets/images/project-img/movie.png';
 import nithishMakeupImg from '../assets/images/project-img/nithishMakeupImg.png';
+import portfolioImg from '../assets/images/project-img/portfolio.png';
+import shoppingImg from '../assets/images/project-img/shopping.png';
+import weatherImg from '../assets/images/project-img/weather.png';
+import whatsappImg from '../assets/images/project-img/whatapp.png';
 
 export const personalInfo = {
   name: 'Gunasekar',
   lastName: 'D',
-  title: ' Full Stack Developer || Creative Developer ',
-  roles: [
-    'Full Stack Developer',
-    'Frontend Developer',
-    'backend Developer',
-    'Web Developer',
-    'React Developer',
-  ],
-  bio: `I'm a passionate Full-Stack Developer specializing in building exceptional digital experiences. With expertise in Python, Django, React, and modern frontend technologies, I craft clean, responsive, and scalable web applications that push the boundaries of what's possible on the web.`,
+  fullName: 'Gunasekar D',
+  user: 'gunasekar',
+  host: 'portfolio',
+  prompt: 'gunasekar@portfolio:~$',
+  title: 'Full Stack Developer',
+  headline: 'Full Stack Developer focused on building scalable, secure and user-friendly web applications.',
+  bio: `Full Stack Developer with hands-on production experience building MERN Stack and Django applications. Experienced in developing RESTful APIs, JWT-based authentication, role-based authorization, MongoDB data modeling, and real-time applications using Socket.IO. Skilled in deploying containerized applications on Linux VPS environments using Docker and building responsive user interfaces with React and Tailwind CSS.`,
   location: 'Bengaluru, Karnataka, India',
   email: 'gunasekar0223@gmail.com',
+  phone: '+91 9486436037',
   resumeUrl: '/resume/Gunasekar_Resume.pdf',
+  certificateUrl: '/certificate/Gunasekar_intern_certificate.pdf',
   social: {
     github: 'https://github.com/guna0223',
     linkedin: 'https://www.linkedin.com/in/gunasekar0223/',
-    whatsapp: 'https://web.whatsapp.com/',
+    whatsapp: 'https://wa.me/919486436037',
     email: 'mailto:gunasekar0223@gmail.com',
   },
 };
 
-export const stats = [
-  { label: 'Projects Completed', value: '10+' },
-  { label: 'Technologies', value: '12+' },
-  { label: 'GitHub Repos', value: '20+' },
-  { label: 'Lines of Code', value: '50K+' },
-];
-
-export const skills = {
+export const skillsTree = {
   frontend: [
-    { name: 'HTML5', proficiency: 95, color: '#e34c26' },
-    { name: 'CSS3', proficiency: 90, color: '#264de4' },
-    { name: 'JavaScript', proficiency: 85, color: '#f0db4f' },
-    { name: 'React', proficiency: 85, color: '#61dafb' },
-    // { name: 'Tailwind CSS', proficiency: 80, color: '#38bdf8' },
+    'React',
+    'JavaScript',
+    'HTML5',
+    'CSS3',
+    'Tailwind CSS',
   ],
   backend: [
-    { name: 'Python', proficiency: 90, color: '#306998' },
-    { name: 'Django', proficiency: 85, color: '#092e20' },
-    { name: 'REST APIs', proficiency: 80, color: '#00d4ff' },
-    { name: 'node.js', proficiency: 60, color: '#f0db4f' },
-
+    'Node.js',
+    'Express.js',
+    'Python',
+    'Django',
+    'REST APIs',
   ],
   database: [
-    { name: 'MySQL', proficiency: 85, color: '#00758f' },
-    { name: 'SQL', proficiency: 80, color: '#e48e00' },
-    { name: 'mongodb', proficiency: 75, color: '#4ea82c' },
+    'MongoDB',
+    'MySQL',
+    'SQL',
   ],
   tools: [
-    { name: 'Git', proficiency: 90, color: '#f05032' },
-    { name: 'GitHub', proficiency: 90, color: '#ffffff' },
-    { name: 'VS Code', proficiency: 95, color: '#007acc' },
-    { name: 'Vite', proficiency: 85, color: '#646cff' },
-
-  ],
-  aitools: [
-    { name: 'ChatGPT', proficiency: 95, color: '#74aa9c' },
-    { name: 'Claude AI', proficiency: 90, color: '#d97757' },
-    { name: 'Cursor AI', proficiency: 88, color: '#ffffff' },
-    { name: 'gemini', proficiency: 88, color: '#00d4ff' },
-
+    'Git',
+    'GitHub',
+    'Docker',
+    'Linux',
+    'VS Code',
   ],
 };
 
 export const projects = [
   {
-    id: 1,
-    title: 'Game Store — Django',
-    image: gameSellingImg,
-    category: 'django',
-    featured: true,
+    id: '01',
+    slug: 'safety-equipment-store',
+    name: 'safety-equipment-store/',
+    title: 'Safety Equipment Store',
+    subtitle: 'MERN E-commerce Platform',
+    category: 'MERN Stack',
+    image: shoppingImg,
     description:
-      'A full-stack game selling web application built with Django framework. Features include secure user authentication, comprehensive product catalog management, shopping cart functionality, order processing, and admin dashboard for inventory management.',
-    architecture: {
-      frontend: 'HTML5, CSS3, JavaScript templates',
-      backend: 'Python, Django Framework, ORM',
-      database: 'PostgreSQL / SQLite',
-      auth: 'Django Auth & Session Security'
-    },
-    tech: ['Django', 'Python', 'PostgreSQL', 'HTML/CSS'],
-    link: "https://django-game-4ifu.onrender.com/",
-    github: 'https://github.com/guna0223/Django-Game',
-  },
-  {
-    id: 2,
-    title: 'VEXO — E-Commerce App',
-    image: shopping,
-    category: 'react',
-    featured: true,
-    description:
-      'A modern and fully responsive e-commerce web application built with React. Features include dynamic product listings with FakeStore API integration, advanced filtering by category and price, real-time search functionality, persistent wishlist and shopping cart features, and a seamless checkout experience.',
-    architecture: {
-      frontend: 'React 18+, CSS3, Context API',
-      api: 'FakeStore RESTful API',
-      state: 'React Context & LocalStorage sync'
-    },
-    tech: ['React', 'REST API', 'CSS3', 'Context API'],
-    link: 'https://react-ecommerce-fxed.vercel.app/',
+      'A full-stack industrial safety gear store featuring product catalog browsing, cart operations, secure authentication, and order workflows.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Cloudinary'],
+    features: [
+      'Authentication',
+      'Admin dashboard',
+      'Product management',
+      'Cloudinary image storage',
+      'Cart',
+      'Orders',
+    ],
     github: 'https://github.com/guna0223/React-Ecommerce',
+    link: 'https://react-ecommerce-fxed.vercel.app/',
   },
   {
-    id: 3,
-    title: 'Retro Game Vault',
-    image: game,
-    category: 'react',
-    featured: true,
-    description:
-      'A nostalgic retro arcade gaming platform featuring classic games through EmulatorJS. Includes multiple game ROMs, smooth emulation, save states, and authentic retro aesthetics with a modern cyberpunk interface.',
-    architecture: {
-      frontend: 'React, WebAssembly (Wasm)',
-      engine: 'EmulatorJS runtime engine',
-      styling: 'Cyberpunk glassmorphism CSS3'
-    },
-    tech: ['React', 'EmulatorJS', 'WebAssembly', 'CSS3'],
-    link: 'https://retro-game-three.vercel.app/',
-    github: 'https://github.com/guna0223/retro-game',
-  },
-  {
-    id: 4,
-    title: 'Movie Explorer',
-    image: movie,
-    category: 'react',
-    featured: false,
-    description:
-      'A feature-rich movie browsing application built with React and TMDB API. Offers real-time search, detailed movie information pages with cast, crew, trailers and reviews, favorite/wishlist management, trending movies section, and genre-based filtering.',
-    architecture: {
-      frontend: 'React, TMDB REST API v3',
-      caching: 'Context-driven client cache'
-    },
-    tech: ['React', 'Context API', 'TMDB API', 'CSS3'],
-    link: 'https://movie-project-omega-tawny.vercel.app/',
-    github: 'https://github.com/guna0223/movie-project',
-  },
-  {
-    id: 5,
-    title: 'Portfolio Website',
+    id: '02',
+    slug: 'badigemane-property-rental',
+    name: 'badigemane-property-rental/',
+    title: 'Badigemane — Property Rental Platform',
+    subtitle: 'Full Stack Property Rental Application',
+    category: 'MERN Stack',
     image: portfolioImg,
-    category: 'frontend',
-    featured: false,
     description:
-      'A modern, responsive portfolio built with React focused on performance, accessibility, and clean UI. Features smooth scroll navigation, responsive design for all devices, SEO optimization, interactive animations, and a unique retro arcade-style loading screen.',
-    architecture: {
-      frontend: 'React, Vite, Three.js, GSAP, Tailwind CSS',
-      animation: 'Framer Motion & WebGL shaders'
-    },
-    tech: ['React', 'JavaScript', 'CSS3', 'Vite'],
-    link: 'https://portfolio-guna.vercel.app/',
-    github: 'https://github.com/guna0223/portfolio',
+      'Production-grade property rental platform with paginated search, location and price filtering, JWT multi-role authorization, and Dockerized deployment on Linux VPS.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Docker', 'Linux'],
+    features: [
+      'REST API endpoints with MongoDB data models',
+      'Location and price-based property search',
+      'JWT authentication & role-based access',
+      'Paginated search results',
+      'Containerized Docker deployment on Linux VPS',
+    ],
+    github: 'https://github.com/guna0223',
+    link: 'https://badigemane.com/',
   },
   {
-    id: 6,
-    title: 'WhatsApp UI Clone',
-    image: whatsapp,
-    category: 'frontend',
-    featured: false,
+    id: '03',
+    slug: 'cricket-tournament-manager',
+    name: 'cricket-tournament-manager/',
+    title: 'Cricket Tournament Manager',
+    subtitle: 'Real-Time Tournament & Scoring Platform',
+    category: 'MERN + WebSockets',
+    image: cricketImg,
     description:
-      'A pixel-perfect responsive WhatsApp UI clone built with React. Features include a complete chat list sidebar with search, message conversations with timestamps, online status indicators, typing indicators, and dynamic data rendering from JSON.',
-    architecture: {
-      frontend: 'React, Modular CSS, Mock WebSocket state'
-    },
-    tech: ['React', 'JavaScript', 'JSON', 'CSS3'],
-    link: 'https://whatsapp-ui-ten.vercel.app/',
-    github: 'https://github.com/guna0223/whatsapp-ui',
+      'Full-stack live cricket scoring web app featuring real-time ball-by-ball updates via Socket.IO, innings history, points table calculation, and branded PDF generation.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'PDFKit'],
+    features: [
+      'Real-time ball-by-ball WebSocket updates',
+      'Over history and innings lifecycle management',
+      'Automated tournament points table and standings',
+      'Branded sponsor and match PDF report generation',
+      'Admin modal scoring controls',
+    ],
+    github: 'https://github.com/guna0223',
+    link: 'https://pcc-pungampatti.vercel.app/',
   },
   {
-    id: 7,
+    id: '04',
+    slug: 'django-game-store',
+    name: 'django-game-store/',
+    title: 'Game Store — Django E-Commerce',
+    subtitle: 'Full-Stack Django Platform',
+    category: 'Django / Python',
+    image: gameSellingImg,
+    description:
+      'Full-stack web application built with Python and Django. Features user authentication, product catalog, cart system, checkout flow, and Django Admin inventory management.',
+    stack: ['Django', 'Python', 'PostgreSQL', 'HTML5', 'CSS3'],
+    features: [
+      'User authentication and session security',
+      'Comprehensive product catalog management',
+      'Cart and order processing workflows',
+      'Django ORM with OOP model methods',
+      'Secure CSRF-protected forms',
+    ],
+    github: 'https://github.com/guna0223/Django-Game',
+    link: 'https://django-game-4ifu.onrender.com/',
+  },
+  {
+    id: '05',
+    slug: 'retro-game-vault',
+    name: 'retro-game-vault/',
+    title: 'Retro Game Vault',
+    subtitle: 'WebAssembly Arcade Emulation',
+    category: 'React / WebAssembly',
+    image: gameImg,
+    description:
+      'Classic arcade gaming platform running retro ROMs via EmulatorJS and WebAssembly. Provides high-performance in-browser emulation and save states.',
+    stack: ['React', 'EmulatorJS', 'WebAssembly', 'JavaScript', 'CSS3'],
+    features: [
+      'EmulatorJS runtime engine integration',
+      'Multiple game ROM catalog support',
+      'In-browser save and load states',
+      'Zero-lag keyboard input handling',
+    ],
+    github: 'https://github.com/guna0223/retro-game',
+    link: 'https://retro-game-three.vercel.app/',
+  },
+  {
+    id: '06',
+    slug: 'nithish-makeover-artistry',
+    name: 'nithish-makeover-artistry/',
+    title: 'Nithish MakeOver Artistry',
+    subtitle: 'Client Showcase & Booking Application',
+    category: 'Client Project',
+    image: nithishMakeupImg,
+    description:
+      'Production website built for a makeup artist. Includes responsive lookbook galleries, service catalogues, client testimonials, and direct booking inquiries.',
+    stack: ['React', 'JavaScript', 'CSS3', 'Vercel'],
+    features: [
+      'High-performance image gallery layout',
+      'Detailed services and bridal packages',
+      'Client testimonial showcase',
+      'Direct contact and booking form',
+    ],
+    github: 'https://github.com/guna0223',
+    link: 'https://nithish-makeup.vercel.app/',
+  },
+  {
+    id: '07',
+    slug: 'movie-explorer',
+    name: 'movie-explorer/',
+    title: 'Movie Explorer',
+    subtitle: 'React & TMDB REST Integration',
+    category: 'React Application',
+    image: movieImg,
+    description:
+      'Feature-packed movie discovery portal powered by the TMDB REST API. Offers real-time search, cast and crew details, trailer embeds, and watchlist management.',
+    stack: ['React', 'TMDB API', 'Context API', 'CSS3'],
+    features: [
+      'Real-time query search and debounced requests',
+      'Trending and genre-based movie listings',
+      'Detailed modal/page with trailers and reviews',
+      'Local storage watchlist synchronization',
+    ],
+    github: 'https://github.com/guna0223/movie-project',
+    link: 'https://movie-project-omega-tawny.vercel.app/',
+  },
+  {
+    id: '08',
+    slug: 'weather-dashboard',
+    name: 'weather-dashboard/',
     title: 'Weather Dashboard',
+    subtitle: 'Geolocation Forecast Tool',
+    category: 'Frontend Tool',
     image: weatherImg,
-    category: 'frontend',
-    featured: false,
     description:
-      'An interactive and user-friendly weather dashboard featuring location-based forecasts using geolocation API, current weather conditions with detailed metrics, 7-day forecast predictions, interactive weather maps, and historical data visualization charts.',
-    architecture: {
-      frontend: 'JavaScript ES6+, OpenWeather REST API, Chart.js'
-    },
-    tech: ['JavaScript', 'OpenWeather API', 'Chart.js', 'CSS3'],
-    link: 'https://weather-dashbord-seven.vercel.app/',
+      'Interactive weather dashboard with real-time location forecasting via Geolocation API and OpenWeather API, 7-day outlook, and atmospheric metrics.',
+    stack: ['JavaScript', 'OpenWeather API', 'Chart.js', 'CSS3'],
+    features: [
+      'Automatic geolocation lookup',
+      '7-day weather predictions',
+      'Humidity, wind, UV index, and pressure gauges',
+      'Historical weather charts with Chart.js',
+    ],
     github: 'https://github.com/guna0223/weather-dashbord',
-  },
-];
-
-export const services = [
-  {
-    id: 1,
-    icon: 'Code',
-    title: 'Web Development',
-    description:
-      'Building responsive & modern websites using cutting-edge technologies. From concept to deployment — making digital dreams reality.',
-    features: ['Responsive Design', 'Performance Optimized', 'SEO Friendly'],
+    link: 'https://weather-dashbord-seven.vercel.app/',
   },
   {
-    id: 2,
-    icon: 'Palette',
-    title: 'Frontend Development',
+    id: '09',
+    slug: 'whatsapp-ui-clone',
+    name: 'whatsapp-ui-clone/',
+    title: 'WhatsApp UI Clone',
+    subtitle: 'Responsive Web Interface',
+    category: 'Frontend Architecture',
+    image: whatsappImg,
     description:
-      'Creating clean, interactive & user-friendly interfaces with HTML, CSS, JavaScript & React.',
-    features: ['Modern UI', 'Reusable Components', 'Cross-Browser'],
-  },
-  {
-    id: 3,
-    icon: 'Database',
-    title: 'Backend Development',
-    description:
-      'Developing secure & scalable backend systems using Python and Django, with authentication & APIs.',
-    features: ['Django & REST APIs', 'Authentication', 'Database Design'],
-  },
-  {
-    id: 4,
-    icon: 'Layers',
-    title: 'Full Stack Solutions',
-    description:
-      'End-to-end application development combining frontend and backend technologies for complete solutions.',
-    features: ['Frontend + Backend', 'API Integration', 'Deployment Ready'],
+      'Responsive WhatsApp Web clone built with React. Replicates conversation lists, message bubbles, status indicators, and searchable sidebar contacts.',
+    stack: ['React', 'JavaScript', 'CSS3', 'JSON'],
+    features: [
+      'Responsive dual-pane chat interface',
+      'Instant message filtering and contact search',
+      'Timestamp formatting and delivery status icons',
+      'Clean modular component design',
+    ],
+    github: 'https://github.com/guna0223/whatsapp-ui',
+    link: 'https://whatsapp-ui-ten.vercel.app/',
   },
 ];
 
 export const experience = [
   {
-    id: 1,
-    type: 'work',
-    title: 'Full Stack Developer Intern',
+    id: 'exp-01',
+    period: 'March 2024 – June 2024',
+    role: 'Full Stack Developer Intern',
     organization: 'Draptor Technologies',
-    period: 'March 2024 - June 2024',
-    description:
-      'Worked as a Full Stack Developer Intern on a property rental-based platform, designing responsive UI workflows and integrating backend REST endpoints.',
+    location: 'Bengaluru, India',
+    status: 'COMPLETED',
+    summary:
+      'Worked as a Full Stack Developer Intern on live production MERN Stack applications (including badigemane.com), building RESTful APIs and managing containerized services.',
+    points: [
+      'Built production-grade MERN Stack web application with RESTful APIs serving real active users on a live platform.',
+      'Designed and integrated 10+ REST API endpoints with MongoDB data models supporting location-based search, price filtering, and pagination.',
+      'Implemented JWT-based authentication and role-based authorization for multi-role user workflows.',
+      'Deployed production-ready applications on a Linux VPS using Docker and managed containerized services for reliable uptime.',
+    ],
     certificateUrl: '/certificate/Gunasekar_intern_certificate.pdf',
     liveUrl: 'https://badigemane.com/',
   },
   {
-    id: 2,
-    type: 'project',
-    title: 'Full-Stack Development',
+    id: 'exp-02',
+    period: '2024 – Present',
+    role: 'Full-Stack Developer & Software Builder',
     organization: 'Self-Directed & Open Source',
-    period: '2024 - Present',
-    description: 'Building production-ready web applications with React, Django, Node.js, and modern developer tooling.',
+    location: 'Bengaluru, India',
+    status: 'ACTIVE',
+    summary:
+      'Engineering and deploying production-ready web applications using React, Node.js, Express, Python, Django, MongoDB, and modern Linux developer tooling.',
+    points: [
+      'Engineered real-time web applications with Socket.IO WebSockets and dynamic PDF reporting engines.',
+      'Constructed full-stack Django e-commerce platforms with secure authentication, custom ORM methods, and PostgreSQL backends.',
+      'Maintained 20+ public repositories on GitHub with clean code practices, semantic commits, and continuous deployment on Vercel and Render.',
+    ],
+    github: 'https://github.com/guna0223',
+  },
+];
+
+export const education = [
+  {
+    id: 'edu-01',
+    degree: 'B.Sc. in Computer Science',
+    institution: 'Periyar University',
+    location: 'Salem, Tamil Nadu',
+    period: '2021 – 2024',
+    grade: 'CGPA: 7.74 / 10',
+    description:
+      'Graduated with honors in Computer Science. Core coursework: Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Web Technologies.',
   },
   {
-    id: 3,
-    type: 'achievement',
-    title: 'Open Source Contributor',
-    organization: 'GitHub',
-    period: '2024 - Present',
-    description: 'Active contributor with 20+ public repositories, live deployments, and open-source tooling contributions.',
+    id: 'edu-02',
+    degree: 'Python Full Stack Development with Django',
+    institution: 'IT Vedant',
+    location: 'Professional Certification',
+    period: '2024',
+    grade: 'Certified',
+    description:
+      'Intensive professional certification program covering Python, Django Framework, RESTful API architecture, SQL/PostgreSQL databases, and full-stack deployment workflows.',
   },
 ];
 
 export const contactInfo = {
   email: 'gunasekar0223@gmail.com',
+  phone: '+91 9486436037',
   location: 'Bengaluru, Karnataka, India',
-  mapsUrl: 'https://maps.google.com/?q=Bengaluru,+Karnataka,+India',
-  linkedin: 'linkedin.com/in/gunasekar0223',
-  whatsapp: '+91 9486436037',
+  availability: 'Available for Full-Time Roles',
+  noticePeriod: 'Immediate / Ready to Deploy',
+  social: {
+    github: 'https://github.com/guna0223',
+    linkedin: 'https://www.linkedin.com/in/gunasekar0223/',
+    whatsapp: 'https://wa.me/919486436037',
+    email: 'mailto:gunasekar0223@gmail.com',
+  },
 };
-
-export const clientProjects = [
-  {
-    id: 101,
-    title: 'Nithish MakeOver Artistry',
-    image: nithishMakeupImg,
-    category: 'client',
-    featured: true,
-    description:
-      'A professional portfolio and service showcase website built for a makeup artist. Features include a curated gallery of bridal and party looks, a services section with detailed offerings, client testimonials, and a contact/booking form. Designed with a clean, elegant aesthetic to reflect the artist\'s brand and attract potential clients.',
-    architecture: {
-      frontend: 'React.js, Modern CSS3, Vercel CDN',
-      performance: 'Optimized image gallery & responsive layouts'
-    },
-    tech: ['React.js', 'CSS3', 'Vercel'],
-    link: 'https://nithish-makeup.vercel.app/',
-    github: 'https://github.com/guna0223',
-  },
-  {
-    id: 102,
-    title: 'Cricket Tournament Manager',
-    image: cricketImg,
-    category: 'client',
-    featured: true,
-    description:
-      'A full-stack live cricket scoring platform built with the MERN stack. Features include real-time ball-by-ball scoring with Socket.IO, over history tracking, innings and match lifecycle management, dynamic points table, tournament statistics, and a branded PDF generator for sponsor profiles. Admin panel supports no-ball, wicket, and overthrow workflows via modal-driven scoring controls.',
-    architecture: {
-      frontend: 'React.js, Real-time Socket.IO client',
-      backend: 'Node.js, Express.js REST API, Socket.IO server',
-      database: 'MongoDB with Mongoose ORM',
-      reporting: 'Dynamic PDFKit generation engine'
-    },
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'PDFKit'],
-    link: 'https://pcc-pungampatti.vercel.app/',
-    github: 'https://github.com/guna0223',
-  },
-];
