@@ -1,3 +1,4 @@
+import profileImg from '../assets/images/profile.jpg';
 import cricketImg from '../assets/images/project-img/cricketImg.png';
 import gameImg from '../assets/images/project-img/game.png';
 import gameSellingImg from '../assets/images/project-img/gameselling.png';
@@ -12,6 +13,7 @@ export const personalInfo = {
   name: 'Gunasekar',
   lastName: 'D',
   fullName: 'Gunasekar D',
+  avatar: profileImg,
   user: 'gunasekar',
   host: 'portfolio',
   prompt: 'gunasekar@portfolio:~$',

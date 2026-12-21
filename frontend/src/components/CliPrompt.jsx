@@ -173,7 +173,18 @@ export const CliPrompt = ({ externalCommand, onCommandHandled, onSectionChange }
             : `/home/${personalInfo.user}/${personalInfo.host}/${cwd}`;
         output = <div className="text-xs sm:text-[13px] text-ink font-medium">{path}</div>;
       } else if (lower === 'date') {
-        output = <div className="text-xs sm:text-[13px] text-ink">{new Date().toString()}</div>;
+        const istDate = new Date().toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        }).replace(/\b(am|pm)\b/i, (m) => m.toUpperCase());
+        output = <div className="text-xs sm:text-[13px] text-ink">{istDate} IST</div>;
       } else if (lower === 'uname -a') {
         output = (
           <div className="text-xs sm:text-[13px] text-ink">
@@ -374,44 +385,60 @@ export const CliPrompt = ({ externalCommand, onCommandHandled, onSectionChange }
   return (
     <main className="term-shell" role="main" onClick={handleContainerClick}>
       {/* Banner & minimal boot message */}
-      <header className="mb-5">
-        <div className="ascii-banner-wrap" aria-hidden="true">
-          <pre className="ascii-banner">{ASCII_BANNER}</pre>
-        </div>
+      <header className="mb-5 flex flex-col sm:flex-row items-start sm:justify-between gap-4 sm:gap-6">
+        <div className="flex-1 min-w-0">
+          <div className="ascii-banner-wrap" aria-hidden="true">
+            <pre className="ascii-banner">{ASCII_BANNER}</pre>
+          </div>
 
-        <p className="text-xs sm:text-[13.5px] text-ink-muted leading-relaxed">
-          Welcome to <span className="text-ink font-semibold">{personalInfo.fullName}</span>
-          &apos;s interactive terminal. Type{' '}
-          <button
-            type="button"
-            onClick={() => executeCommand('whoami')}
-            className="text-ink font-semibold hover:underline"
-          >
-            whoami
-          </button>{' '}
-          to start or{' '}
-          <button
-            type="button"
-            onClick={() => executeCommand('help')}
-            className="text-ink font-semibold hover:underline"
-          >
-            help
-          </button>{' '}
-          for all commands.
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mt-4">
-          {QUICK_COMMANDS.map((cmd) => (
+          <p className="text-xs sm:text-[13.5px] text-ink-muted leading-relaxed">
+            Welcome to <span className="text-ink font-semibold">{personalInfo.fullName}</span>
+            &apos;s interactive terminal. Type{' '}
             <button
-              key={cmd}
               type="button"
-              onClick={() => executeCommand(cmd)}
-              className="term-cmd-pill"
+              onClick={() => executeCommand('whoami')}
+              className="text-ink font-semibold hover:underline"
             >
-              {cmd}
-            </button>
-          ))}
+              whoami
+            </button>{' '}
+            to start or{' '}
+            <button
+              type="button"
+              onClick={() => executeCommand('help')}
+              className="text-ink font-semibold hover:underline"
+            >
+              help
+            </button>{' '}
+            for all commands.
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mt-4">
+            {QUICK_COMMANDS.map((cmd) => (
+              <button
+                key={cmd}
+                type="button"
+                onClick={() => executeCommand(cmd)}
+                className="term-cmd-pill"
+              >
+                {cmd}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {personalInfo.avatar && (
+          <figure className="shrink-0 sm:text-right">
+            <div className="profile-frame w-28 sm:w-32 md:w-40 aspect-[3/4]">
+              <img
+                src={personalInfo.avatar}
+                alt={personalInfo.fullName}
+              />
+            </div>
+            <figcaption className="text-[11px] text-ink-dim mt-1">
+              ~/profile.jpg
+            </figcaption>
+          </figure>
+        )}
       </header>
 
       {/* Command Output Scrollback */}

@@ -13,12 +13,14 @@ const NAV_COMMANDS = [
 ];
 
 const formatClock = (date) => {
-  return date.toLocaleTimeString('en-GB', {
+  const time = date.toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    hour12: false,
+    hour12: true,
   });
+  return `${time.toUpperCase()} IST`;
 };
 
 export const Navbar = ({ activeSection, onRunCommand }) => {
@@ -110,7 +112,7 @@ export const Navbar = ({ activeSection, onRunCommand }) => {
         </nav>
 
         <div className="term-topbar-right">
-          <span className="term-clock" aria-label="Current time">
+          <span className="term-clock" aria-label="Current time (IST)">
             {clock}
           </span>
           <a
