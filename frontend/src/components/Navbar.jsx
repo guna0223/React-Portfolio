@@ -2,14 +2,14 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Download } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
-const NAV_ITEMS = [
-  // { index: 0, id: 'home', label: 'home' },
-  // { index: 1, id: 'about', label: 'about' },
-  // { index: 2, id: 'skills', label: 'skills' },
-  // { index: 3, id: 'projects', label: 'projects' },
-  // { index: 4, id: 'experience', label: 'experience' },
-  // { index: 5, id: 'education', label: 'education' },
-  // { index: 6, id: 'contact', label: 'contact' },
+const NAV_COMMANDS = [
+  { index: 0, id: 'whoami', label: 'whoami' },
+  { index: 1, id: 'about', label: 'about' },
+  { index: 2, id: 'skills', label: 'skills' },
+  { index: 3, id: 'projects', label: 'projects' },
+  { index: 4, id: 'experience', label: 'experience' },
+  { index: 5, id: 'education', label: 'education' },
+  { index: 6, id: 'contact', label: 'contact' },
 ];
 
 const formatClock = (date) => {
@@ -21,24 +21,10 @@ const formatClock = (date) => {
   });
 };
 
-export const Navbar = ({ activeSection: controlledSection, onSectionChange }) => {
-  const [internalSection, setInternalSection] = useState('home');
+export const Navbar = ({ activeSection, onRunCommand }) => {
   const [clock, setClock] = useState(() => formatClock(new Date()));
-
-  const activeSection = controlledSection ?? internalSection;
-
-  const setActive = useCallback(
-    (id) => {
-      setInternalSection(id);
-      if (onSectionChange) onSectionChange(id);
-    },
-    [onSectionChange]
-  );
-
   const prefixActiveRef = useRef(false);
   const prefixTimerRef = useRef(null);
-  const navRef = useRef(null);
-  const linkRefs = useRef({});
 
   const clearPrefix = useCallback(() => {
     prefixActiveRef.current = false;
@@ -48,21 +34,6 @@ export const Navbar = ({ activeSection: controlledSection, onSectionChange }) =>
     }
   }, []);
 
-  const scrollToSection = useCallback(
-    (id) => {
-      setActive(id);
-      if (id === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    },
-    [setActive]
-  );
-
   useEffect(() => {
     const timer = setInterval(() => {
       setClock(formatClock(new Date()));
@@ -70,51 +41,7 @@ export const Navbar = ({ activeSection: controlledSection, onSectionChange }) =>
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const nearBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40;
-      if (nearBottom) {
-        setActive('contact');
-        return;
-      }
-
-      const scrollPos = window.scrollY + 120;
-      for (const item of [...NAV_ITEMS].reverse()) {
-        if (item.id === 'home') continue;
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActive(item.id);
-          return;
-        }
-      }
-      setActive('home');
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [setActive]);
-
-  useEffect(() => {
-    const container = navRef.current;
-    const activeLink = linkRefs.current[activeSection];
-    if (!container || !activeLink) return;
-
-    const left = activeLink.offsetLeft;
-    const right = left + activeLink.offsetWidth;
-    if (left < container.scrollLeft) {
-      container.scrollTo({ left: left - 8, behavior: 'smooth' });
-    } else if (right > container.scrollLeft + container.clientWidth) {
-      container.scrollTo({
-        left: right - container.clientWidth + 8,
-        behavior: 'smooth',
-      });
-    }
-  }, [activeSection]);
-
-  // Quiet Ctrl+B then digit 0-6 keyboard jump
+  // Quiet Ctrl+B then digit 0-6 runs the corresponding command
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (prefixActiveRef.current) {
@@ -123,11 +50,11 @@ export const Navbar = ({ activeSection: controlledSection, onSectionChange }) =>
           return;
         }
         if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[0-6]$/.test(e.key)) {
-          const target = NAV_ITEMS.find((w) => w.index === Number(e.key));
+          const target = NAV_COMMANDS.find((w) => w.index === Number(e.key));
           clearPrefix();
-          if (target) {
+          if (target && onRunCommand) {
             e.preventDefault();
-            scrollToSection(target.id);
+            onRunCommand(target.id);
           }
           return;
         }
@@ -150,32 +77,29 @@ export const Navbar = ({ activeSection: controlledSection, onSectionChange }) =>
       window.removeEventListener('keydown', handleKeyDown);
       clearPrefix();
     };
-  }, [clearPrefix, scrollToSection]);
+  }, [clearPrefix, onRunCommand]);
 
   return (
     <header className="term-topbar" role="banner">
       <div className="term-topbar-inner">
         <button
           type="button"
-          onClick={() => scrollToSection('home')}
+          onClick={() => onRunCommand?.('clear')}
           className="term-brand"
-          title="Return to top"
+          title="Clear terminal"
         >
           <span>~</span>
           <span className="term-brand-host">/{personalInfo.host}</span>
         </button>
 
-        <nav ref={navRef} className="term-nav" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => {
+        <nav className="term-nav" aria-label="Terminal commands">
+          {NAV_COMMANDS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
-                ref={(el) => {
-                  linkRefs.current[item.id] = el;
-                }}
                 type="button"
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => onRunCommand?.(item.id)}
                 className={`term-nav-link ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
               >

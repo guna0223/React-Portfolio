@@ -1,93 +1,48 @@
 import React from 'react';
 import { personalInfo } from '../data/portfolio';
 
-const ASCII_BANNER = ` ██████╗  ██╗   ██╗ ███╗   ██╗  █████╗  ███████╗ ███████╗ ██╗  ██╗  █████╗  ██████╗ 
-██╔════╝  ██║   ██║ ████╗  ██║ ██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██╔╝ ██╔══██╗ ██╔══██╗
-██║  ███╗ ██║   ██║ ██╔██╗ ██║ ███████║ ███████╗ █████╗   █████╔╝  ███████║ ██████╔╝
-██║   ██║ ██║   ██║ ██║╚██╗██║ ██╔══██║ ╚════██║ ██╔══╝   ██╔═██╗  ██╔══██║ ██╔══██╗
-╚██████╔╝ ╚██████╔╝ ██║ ╚████║ ██║  ██║ ███████║ ███████╗ ██║  ██╗ ██║  ██║ ██║  ██║
- ╚═════╝   ╚═════╝  ╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚══════╝ ╚══════╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝`;
-
-const DIRS = ['about', 'skills', 'projects', 'experience', 'education', 'contact'];
-
-export const HomeSection = () => {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+export const HomeSection = ({ onRunCommand }) => {
+  const run = (cmd) => {
+    if (onRunCommand) onRunCommand(cmd);
   };
 
   return (
-    <section id="home" className="term-section term-section--hero">
-      <div className="ascii-banner-wrap" aria-hidden="true">
-        <pre className="ascii-banner">{ASCII_BANNER}</pre>
-      </div>
-
-      <div className="term-prompt">
-        <span className="term-prompt-user">{personalInfo.user}</span>
-        <span className="term-prompt-at">@</span>
-        <span className="term-prompt-host">{personalInfo.host}</span>
-        <span className="term-prompt-symbol">:~$</span>
-        <span className="term-prompt-cmd">whoami</span>
-      </div>
-
-      <div className="space-y-2 mb-7 pl-0 sm:pl-2">
-        <h1 className="text-2xl sm:text-3xl font-bold text-terminal-text tracking-tight">
+    <div className="space-y-3 text-xs sm:text-[13.5px]">
+      <div>
+        <div className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
           {personalInfo.fullName}
-        </h1>
-        <p className="text-sm sm:text-base text-terminal-green">
+        </div>
+        <div className="text-ink font-semibold mt-0.5">
           {personalInfo.title}
-          <span className="text-terminal-text-muted"> — {personalInfo.location}</span>
-        </p>
-        <p className="text-sm text-terminal-text-muted max-w-2xl leading-relaxed pt-1">
-          {personalInfo.headline}
-        </p>
+          <span className="text-ink-muted font-normal"> — {personalInfo.location}</span>
+        </div>
       </div>
 
-      <div className="term-prompt mb-2.5">
-        <span className="term-prompt-user">{personalInfo.user}</span>
-        <span className="term-prompt-at">@</span>
-        <span className="term-prompt-host">{personalInfo.host}</span>
-        <span className="term-prompt-symbol">:~$</span>
-        <span className="term-prompt-cmd">ls</span>
-      </div>
+      <p className="text-ink-muted max-w-2xl leading-relaxed">
+        {personalInfo.headline}
+      </p>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-2 mb-7 pl-0 sm:pl-2 text-sm">
-        {DIRS.map((dir) => (
-          <button
-            key={dir}
-            type="button"
-            onClick={() => scrollTo(dir)}
-            className="text-terminal-green hover:underline font-medium"
-          >
-            {dir}/
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pl-0 sm:pl-2">
-        <button
-          type="button"
-          onClick={() => scrollTo('projects')}
-          className="term-link term-link--accent"
-        >
-          view projects
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+        <button type="button" onClick={() => run('about')} className="term-link">
+          about
         </button>
-        <button
-          type="button"
-          onClick={() => scrollTo('contact')}
-          className="term-link"
-        >
+        <button type="button" onClick={() => run('skills')} className="term-link">
+          skills
+        </button>
+        <button type="button" onClick={() => run('projects')} className="term-link term-link--accent">
+          projects
+        </button>
+        <button type="button" onClick={() => run('experience')} className="term-link">
+          experience
+        </button>
+        <button type="button" onClick={() => run('education')} className="term-link">
+          education
+        </button>
+        <button type="button" onClick={() => run('contact')} className="term-link">
           contact
         </button>
-        <a
-          href={personalInfo.resumeUrl}
-          download="Gunasekar_Resume.pdf"
-          className="term-link"
-        >
-          resume.pdf
-        </a>
       </div>
-    </section>
+    </div>
   );
 };
 
