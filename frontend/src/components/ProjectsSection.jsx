@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import { ExternalLink, Layers, Check } from 'lucide-react';
-import { GithubIcon } from './Icons';
 import { personalInfo, projects } from '../data/portfolio';
 
 const FILTER_TAGS = [
-  { id: 'all', label: 'all/' },
-  { id: 'MERN Stack', label: 'mern/' },
-  { id: 'Django / Python', label: 'django/' },
-  { id: 'React Application', label: 'react/' },
-  { id: 'Client Project', label: 'client/' },
+  { id: 'all', label: 'all' },
+  { id: 'MERN Stack', label: 'mern' },
+  { id: 'Django / Python', label: 'django' },
+  { id: 'React Application', label: 'react' },
+  { id: 'Client Project', label: 'client' },
 ];
 
 export const ProjectsSection = () => {
@@ -25,165 +23,123 @@ export const ProjectsSection = () => {
 
   return (
     <section id="projects" className="term-section">
-      {/* 1. Terminal Prompt */}
       <div className="term-prompt">
-        <span className="term-prompt-prefix">
-          <span className="term-prompt-user">{personalInfo.user}</span>
-          <span className="term-prompt-at">@</span>
-          <span className="term-prompt-host">{personalInfo.host}</span>
-          <span className="term-prompt-symbol">:~$</span>
-        </span>
-        <span className="term-prompt-cmd">ls projects/</span>
+        <span className="term-prompt-user">{personalInfo.user}</span>
+        <span className="term-prompt-at">@</span>
+        <span className="term-prompt-host">{personalInfo.host}</span>
+        <span className="term-prompt-symbol">:~$</span>
+        <span className="term-prompt-cmd">ls -la projects/</span>
       </div>
 
-      {/* Directory listing summary with generous padding */}
-      <div
-        className="term-card mb-8 mt-5"
-        style={{ borderRadius: '7px', padding: '26px 30px' }}
-      >
-        <div className="text-terminal-text-muted text-xs font-mono mb-4">Directory index:</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-xs sm:text-sm font-mono">
-          {projects.map((p) => (
-            <div key={p.id} className="flex items-center gap-2.5 text-terminal-text">
-              <span className="text-terminal-green font-semibold">{p.id}</span>
-              <a
-                href={`#project-${p.slug}`}
-                className="text-terminal-blue hover:underline truncate"
-              >
-                {p.name}
-              </a>
-            </div>
-          ))}
+      <div className="pl-0 sm:pl-2">
+        {/* Filter tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs sm:text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {FILTER_TAGS.map((tag) => {
+              const isActive = activeFilter === tag.id;
+              return (
+                <button
+                  key={tag.id}
+                  type="button"
+                  onClick={() => setActiveFilter(tag.id)}
+                  className={
+                    isActive
+                      ? 'text-terminal-green font-semibold'
+                      : 'text-terminal-text-muted hover:text-terminal-text'
+                  }
+                >
+                  {isActive ? `[${tag.label}]` : tag.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-xs text-terminal-text-muted">
+            total {filteredProjects.length}
+          </span>
         </div>
-      </div>
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-3 mb-9 text-xs">
-        <span className="text-terminal-text-muted font-mono">Filter:</span>
-        {FILTER_TAGS.map((tag) => (
-          <button
-            key={tag.id}
-            type="button"
-            onClick={() => setActiveFilter(tag.id)}
-            className={`term-btn term-btn--sm ${activeFilter === tag.id ? 'term-btn--primary' : ''}`}
-            style={{ padding: '8px 16px' }}
-          >
-            {tag.label}
-          </button>
-        ))}
-        <span className="text-terminal-text-muted ml-auto font-mono text-xs hidden sm:inline">
-          Showing {filteredProjects.length} of {projects.length}
-        </span>
-      </div>
-
-      {/* Project Cards Grid with generous border space */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        {filteredProjects.map((project) => (
-          <div
-            key={project.id}
-            id={`project-${project.slug}`}
-            className="term-card flex flex-col justify-between"
-            style={{ borderRadius: '7px', padding: '32px 30px' }}
-          >
-            <div>
-              {/* Card Title & Directory Header */}
-              <div className="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-terminal-border">
+        {/* Project list */}
+        <div className="divide-y divide-terminal-border border-t border-terminal-border">
+          {filteredProjects.map((project) => (
+            <article
+              key={project.id}
+              id={`project-${project.slug}`}
+              className="project-row py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start"
+            >
+              {/* Text content */}
+              <div className="md:col-span-8 space-y-3">
                 <div>
-                  <div className="text-terminal-green font-mono text-sm sm:text-base font-semibold flex items-center gap-2">
-                    <span className="text-terminal-text-muted font-normal">{project.id}</span>
-                    <span>{project.name}</span>
-                  </div>
-                  <div className="text-terminal-text-muted text-xs sm:text-sm mt-1.5">
-                    {project.subtitle}
-                  </div>
-                </div>
-                <span className="text-[11px] font-mono px-3.5 py-1.5 rounded-[7px] border border-terminal-border bg-terminal-panel text-terminal-blue whitespace-nowrap">
-                  {project.category}
-                </span>
-              </div>
-
-              {/* Project Image with generous margin */}
-              {project.image && (
-                <div className="mb-6 overflow-hidden border border-terminal-border rounded-[7px] bg-terminal-panel">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    className="w-full h-52 sm:h-56 object-cover object-top hover:scale-[1.01] transition-transform duration-200"
-                  />
-                </div>
-              )}
-
-              {/* Description */}
-              <p className="text-terminal-text text-xs sm:text-sm leading-relaxed mb-6">
-                {project.description}
-              </p>
-
-              {/* Stack */}
-              <div className="mb-6">
-                <div className="text-terminal-text-muted text-xs font-semibold uppercase mb-3 flex items-center gap-2 font-mono">
-                  <Layers size={13} className="text-terminal-blue" />
-                  <span>Stack:</span>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {project.stack.map((t) => (
-                    <span
-                      key={t}
-                      className="px-3 py-1 text-xs font-mono rounded-[7px] border border-terminal-border bg-terminal-panel text-terminal-text"
-                    >
-                      {t}
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-terminal-green font-semibold text-xs">
+                      {project.id}
                     </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Features List with generous top spacing */}
-              {project.features && project.features.length > 0 && (
-                <div className="pt-5 mt-6 border-t border-terminal-border mb-6">
-                  <div className="text-terminal-text-muted text-xs font-semibold uppercase mb-3 font-mono">
-                    Features:
+                    <h3 className="text-base font-bold text-terminal-text">
+                      {project.title}
+                    </h3>
+                    <span className="text-xs text-terminal-text-muted">
+                      ({project.category})
+                    </span>
                   </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-3 text-xs text-terminal-text">
+                  <div className="text-xs text-terminal-text-muted mt-0.5">
+                    ./projects/{project.name} — {project.subtitle}
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-[13px] text-terminal-text-muted leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="text-xs">
+                  <span className="text-terminal-text-muted">stack: </span>
+                  <span className="text-terminal-text">{project.stack.join(', ')}</span>
+                </div>
+
+                {project.features && project.features.length > 0 && (
+                  <ul className="space-y-1 text-xs text-terminal-text-muted">
                     {project.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-2 truncate">
-                        <Check size={13} className="text-terminal-green shrink-0" />
-                        <span className="truncate">{feature}</span>
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-terminal-green shrink-0">-</span>
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
+                )}
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="term-link"
+                    >
+                      github
+                    </a>
+                  )}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="term-link term-link--accent"
+                    >
+                      live demo
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Subtle thumbnail preview */}
+              {project.image && (
+                <div className="md:col-span-4">
+                  <div className="project-thumb">
+                    <img src={project.image} alt={project.title} loading="lazy" />
+                  </div>
                 </div>
               )}
-            </div>
-
-            {/* Actions: GitHub & Live Demo with generous top spacing */}
-            <div className="flex items-center gap-3.5 pt-5 mt-6 border-t border-terminal-border">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="term-btn term-btn--sm flex-1"
-                  style={{ padding: '11px 20px' }}
-                >
-                  <GithubIcon size={14} />
-                  <span>GitHub</span>
-                </a>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="term-btn term-btn--sm term-btn--primary flex-1"
-                  style={{ padding: '11px 20px' }}
-                >
-                  <ExternalLink size={14} />
-                  <span>Live Demo</span>
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

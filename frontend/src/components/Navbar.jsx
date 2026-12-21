@@ -1,191 +1,205 @@
-import React, { useState, useEffect } from 'react';
-import { Download, Menu, X, Palette } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Download } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 const NAV_ITEMS = [
-  { id: 'about', label: 'about' },
-  { id: 'skills', label: 'skills' },
-  { id: 'projects', label: 'projects' },
-  { id: 'experience', label: 'experience' },
-  { id: 'education', label: 'education' },
-  { id: 'contact', label: 'contact' },
+  // { index: 0, id: 'home', label: 'home' },
+  // { index: 1, id: 'about', label: 'about' },
+  // { index: 2, id: 'skills', label: 'skills' },
+  // { index: 3, id: 'projects', label: 'projects' },
+  // { index: 4, id: 'experience', label: 'experience' },
+  // { index: 5, id: 'education', label: 'education' },
+  // { index: 6, id: 'contact', label: 'contact' },
 ];
 
-const THEMES = [
-  { id: 'cyan', label: 'Cyan', color: '#38bdf8' },
-  { id: 'matrix', label: 'Matrix', color: '#00ff66' },
-  { id: 'tokyo', label: 'Tokyo', color: '#7aa2f7' },
-  { id: 'amber', label: 'Amber', color: '#f59e0b' },
-  { id: 'github', label: 'Slate', color: '#3fb950' },
-];
-
-export const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [currentTheme, setCurrentTheme] = useState(() => {
-    return localStorage.getItem('portfolio_terminal_theme') || 'cyan';
+const formatClock = (date) => {
+  return date.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
   });
+};
+
+export const Navbar = ({ activeSection: controlledSection, onSectionChange }) => {
+  const [internalSection, setInternalSection] = useState('home');
+  const [clock, setClock] = useState(() => formatClock(new Date()));
+
+  const activeSection = controlledSection ?? internalSection;
+
+  const setActive = useCallback(
+    (id) => {
+      setInternalSection(id);
+      if (onSectionChange) onSectionChange(id);
+    },
+    [onSectionChange]
+  );
+
+  const prefixActiveRef = useRef(false);
+  const prefixTimerRef = useRef(null);
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
+
+  const clearPrefix = useCallback(() => {
+    prefixActiveRef.current = false;
+    if (prefixTimerRef.current) {
+      clearTimeout(prefixTimerRef.current);
+      prefixTimerRef.current = null;
+    }
+  }, []);
+
+  const scrollToSection = useCallback(
+    (id) => {
+      setActive(id);
+      if (id === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [setActive]
+  );
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    localStorage.setItem('portfolio_terminal_theme', currentTheme);
-  }, [currentTheme]);
+    const timer = setInterval(() => {
+      setClock(formatClock(new Date()));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 140;
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActive('contact');
+        return;
+      }
+
+      const scrollPos = window.scrollY + 120;
       for (const item of [...NAV_ITEMS].reverse()) {
+        if (item.id === 'home') continue;
         const el = document.getElementById(item.id);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(item.id);
+          setActive(item.id);
           return;
         }
       }
-      setActiveSection('home');
+      setActive('home');
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [setActive]);
 
-  const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+  useEffect(() => {
+    const container = navRef.current;
+    const activeLink = linkRefs.current[activeSection];
+    if (!container || !activeLink) return;
+
+    const left = activeLink.offsetLeft;
+    const right = left + activeLink.offsetWidth;
+    if (left < container.scrollLeft) {
+      container.scrollTo({ left: left - 8, behavior: 'smooth' });
+    } else if (right > container.scrollLeft + container.clientWidth) {
+      container.scrollTo({
+        left: right - container.clientWidth + 8,
+        behavior: 'smooth',
+      });
     }
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  }, [activeSection]);
+
+  // Quiet Ctrl+B then digit 0-6 keyboard jump
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (prefixActiveRef.current) {
+        if (e.key === 'Escape') {
+          clearPrefix();
+          return;
+        }
+        if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[0-6]$/.test(e.key)) {
+          const target = NAV_ITEMS.find((w) => w.index === Number(e.key));
+          clearPrefix();
+          if (target) {
+            e.preventDefault();
+            scrollToSection(target.id);
+          }
+          return;
+        }
+        if (!['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) {
+          clearPrefix();
+        }
+        return;
+      }
+
+      if (e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        prefixActiveRef.current = true;
+        if (prefixTimerRef.current) clearTimeout(prefixTimerRef.current);
+        prefixTimerRef.current = setTimeout(clearPrefix, 2500);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearPrefix();
+    };
+  }, [clearPrefix, scrollToSection]);
 
   return (
-    <header className="terminal-navbar" role="banner">
-      <div className="terminal-navbar-inner">
-        {/* Brand */}
+    <header className="term-topbar" role="banner">
+      <div className="term-topbar-inner">
         <button
           type="button"
           onClick={() => scrollToSection('home')}
-          className="terminal-nav-brand"
+          className="term-brand"
           title="Return to top"
         >
-          <span className="brand-prompt">&gt;_</span>
-          <span className="brand-path">~/portfolio</span>
+          <span>~</span>
+          <span className="term-brand-host">/{personalInfo.host}</span>
         </button>
 
-        {/* Desktop Nav Items */}
-        <nav className="terminal-nav-desktop" aria-label="Main Navigation">
-          <span className="nav-separator">|</span>
-          {NAV_ITEMS.map((item, index) => (
-            <React.Fragment key={item.id}>
+        <nav ref={navRef} className="term-nav" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
               <button
+                key={item.id}
+                ref={(el) => {
+                  linkRefs.current[item.id] = el;
+                }}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className={`nav-link-btn ${activeSection === item.id ? 'is-active' : ''}`}
+                className={`term-nav-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
               >
-                {item.label}
+                {isActive ? `[${item.label}]` : item.label}
               </button>
-              {index < NAV_ITEMS.length - 1 && <span className="nav-separator">|</span>}
-            </React.Fragment>
-          ))}
+            );
+          })}
         </nav>
 
-        {/* Right Actions: Theme Picker & Resume Button */}
-        <div className="terminal-nav-actions">
-          {/* Theme Switcher */}
-          <div className="theme-picker-wrapper" title="Change Terminal Theme Color">
-            <Palette size={13} className="text-terminal-text-muted ml-1" />
-            {THEMES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setCurrentTheme(t.id)}
-                className={`theme-pill-btn ${currentTheme === t.id ? 'is-active' : ''}`}
-                style={{
-                  color: currentTheme === t.id ? '#000000' : t.color,
-                }}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
+        <div className="term-topbar-right">
+          <span className="term-clock" aria-label="Current time">
+            {clock}
+          </span>
           <a
             href={personalInfo.resumeUrl}
             download="Gunasekar_Resume.pdf"
-            className="term-btn term-btn--sm"
-            title="Download Gunasekar Resume (PDF)"
+            className="term-resume-link"
+            title="Download Gunasekar_Resume.pdf"
           >
-            <Download size={13} />
-            <span>Resume</span>
+            <Download size={12} />
+            <span>resume.pdf</span>
           </a>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="nav-mobile-toggle"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </div>
       </div>
-
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="terminal-mobile-menu" role="menu">
-          {/* Mobile Theme Selector */}
-          <div className="flex items-center justify-between pb-3 mb-2 border-b border-terminal-border">
-            <span className="text-terminal-text-muted text-xs">Color Scheme:</span>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setCurrentTheme(t.id)}
-                  className={`theme-pill-btn text-xs ${currentTheme === t.id ? 'is-active' : ''}`}
-                  style={{
-                    color: currentTheme === t.id ? '#000000' : t.color,
-                  }}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mobile-menu-header">
-            <span className="text-muted">Directory Navigation:</span>
-          </div>
-
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`mobile-nav-link ${activeSection === item.id ? 'is-active' : ''}`}
-              onClick={() => scrollToSection(item.id)}
-            >
-              <span className="term-prompt-user">{personalInfo.user}</span>
-              <span className="text-muted">@portfolio:~/</span>
-              <span className="text-white font-medium">{item.label}</span>
-            </button>
-          ))}
-
-          <div className="mobile-menu-footer">
-            <a
-              href={personalInfo.resumeUrl}
-              download="Gunasekar_Resume.pdf"
-              className="term-btn term-btn--primary term-btn--sm w-full"
-            >
-              <Download size={13} />
-              <span>Download Official Resume (PDF)</span>
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

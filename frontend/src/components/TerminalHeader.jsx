@@ -6,14 +6,17 @@ export const TerminalHeader = ({ currentSection = '~' }) => {
   return (
     <div className="terminal-titlebar">
       <div className="terminal-dots" aria-hidden="true">
-        <span className="terminal-dot terminal-dot--red" title="Close" />
-        <span className="terminal-dot terminal-dot--yellow" title="Minimize" />
-        <span className="terminal-dot terminal-dot--green" title="Maximize" />
+        <span className="terminal-dot" />
+        <span className="terminal-dot" />
+        <span className="terminal-dot" />
       </div>
 
       <div className="terminal-title">
-        <TerminalIcon size={13} className="text-terminal-muted" />
-        <span>{personalInfo.user}@{personalInfo.host}: {currentSection}</span>
+        <TerminalIcon size={13} className="shrink-0 text-terminal-text-muted" />
+        <span className="truncate">
+          {personalInfo.user}@{personalInfo.host}:{' '}
+          <span className="text-terminal-text">{currentSection}</span>
+        </span>
       </div>
 
       <div className="terminal-status-badge">

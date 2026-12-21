@@ -1,20 +1,19 @@
 import React, { useState, useRef } from 'react';
-import { CornerDownLeft, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
+const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'education', 'contact'];
+
 const AVAILABLE_COMMANDS = [
-  { cmd: 'help', desc: 'Show list of available commands' },
-  { cmd: 'about', desc: 'Navigate to developer profile (cat about.md)' },
-  { cmd: 'skills', desc: 'Navigate to technical skills (tree skills/)' },
-  { cmd: 'projects', desc: 'Navigate to projects (ls projects/)' },
-  { cmd: 'experience', desc: 'Navigate to experience log (cat experience.log)' },
-  { cmd: 'education', desc: 'Navigate to education details (cat education.txt)' },
-  { cmd: 'contact', desc: 'Navigate to contact info (./contact.sh)' },
-  { cmd: 'theme <name>', desc: 'Switch theme: cyan | matrix | tokyo | amber | github' },
-  { cmd: 'whoami', desc: 'Print active developer identity' },
-  { cmd: 'ls', desc: 'List portfolio directory contents' },
-  { cmd: 'resume', desc: 'Download official resume (PDF)' },
-  { cmd: 'clear', desc: 'Clear terminal output buffer' },
+  { cmd: 'help', desc: 'list available commands' },
+  { cmd: 'whoami', desc: 'display identity' },
+  { cmd: 'ls', desc: 'list directories' },
+  { cmd: 'cd <dir>', desc: 'jump to section (cd ~ for home)' },
+  { cmd: 'pwd', desc: 'print working directory' },
+  { cmd: 'date', desc: 'show current date & time' },
+  { cmd: 'uname -a', desc: 'system info' },
+  { cmd: 'cat <file>', desc: 'about.md | experience.log | education.txt' },
+  { cmd: 'resume', desc: 'download resume.pdf' },
+  { cmd: 'clear', desc: 'clear output' },
 ];
 
 export const CliPrompt = () => {
@@ -38,64 +37,92 @@ export const CliPrompt = () => {
       return;
     }
 
-    let outputContent = null;
+    let output = null;
 
     if (lower === 'help') {
-      outputContent = (
-        <div className="cli-result-help space-y-2">
-          <div className="text-terminal-green font-semibold">Available commands:</div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
-            {AVAILABLE_COMMANDS.map((c) => (
-              <div key={c.cmd} className="flex items-baseline gap-2">
-                <span className="text-terminal-blue font-semibold w-28 shrink-0">{c.cmd}</span>
-                <span className="text-terminal-text-muted">{c.desc}</span>
-              </div>
-            ))}
-          </div>
+      output = (
+        <div className="space-y-1 text-xs sm:text-[13px]">
+          {AVAILABLE_COMMANDS.map((c) => (
+            <div key={c.cmd} className="flex flex-wrap gap-x-4">
+              <span className="text-terminal-green w-28 shrink-0">{c.cmd}</span>
+              <span className="text-terminal-text-muted">{c.desc}</span>
+            </div>
+          ))}
         </div>
       );
-    } else if (lower.startsWith('theme')) {
-      const parts = lower.split(' ');
-      const themeName = parts[1];
-      const valid = ['cyan', 'matrix', 'tokyo', 'amber', 'github'];
-      if (themeName && valid.includes(themeName)) {
-        document.documentElement.setAttribute('data-theme', themeName);
-        localStorage.setItem('portfolio_terminal_theme', themeName);
-        outputContent = (
-          <div className="text-xs text-terminal-green">
-            Theme updated to <span className="font-semibold text-terminal-blue">{themeName}</span>.
-          </div>
+    } else if (lower === 'whoami') {
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-text">
+          {personalInfo.fullName} — {personalInfo.title} ({personalInfo.location})
+        </div>
+      );
+    } else if (lower === 'pwd') {
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-green">
+          /home/{personalInfo.user}/{personalInfo.host}
+        </div>
+      );
+    } else if (lower === 'date') {
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-text">
+          {new Date().toString()}
+        </div>
+      );
+    } else if (lower === 'uname -a') {
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-text">
+          Linux {personalInfo.host} 6.8.0-generic #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux
+        </div>
+      );
+    } else if (lower === 'uname') {
+      output = <div className="text-xs sm:text-[13px] text-terminal-text">Linux</div>;
+    } else if (lower === 'ls' || lower === 'dir') {
+      output = (
+        <div className="text-xs sm:text-[13px] flex flex-wrap gap-x-5 gap-y-1 text-terminal-green">
+          {SECTION_IDS.map((s) => (
+            <span key={s}>{s}/</span>
+          ))}
+        </div>
+      );
+    } else if (lower === 'cd' || lower.startsWith('cd ')) {
+      const targetRaw = raw.slice(2).trim();
+      const normalized = targetRaw
+        .toLowerCase()
+        .replace(/^~\//, '')
+        .replace(/^\.\//, '')
+        .replace(/\/+$/, '');
+
+      if (
+        !targetRaw ||
+        targetRaw === '~' ||
+        targetRaw === '~/' ||
+        targetRaw === '/' ||
+        targetRaw === '..' ||
+        normalized === 'home'
+      ) {
+        output = <div className="text-xs sm:text-[13px] text-terminal-green">~</div>;
+        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 80);
+      } else if (SECTION_IDS.includes(normalized)) {
+        output = (
+          <div className="text-xs sm:text-[13px] text-terminal-green">~/{normalized}</div>
         );
+        setTimeout(() => {
+          document.getElementById(normalized)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
       } else {
-        outputContent = (
-          <div className="text-xs text-terminal-yellow">
-            Usage: theme &lt;name&gt;. Available: <span className="text-terminal-green">cyan, matrix, tokyo, amber, github</span>
+        output = (
+          <div className="text-xs sm:text-[13px] text-terminal-text-muted">
+            bash: cd: {targetRaw}: No such file or directory
           </div>
         );
       }
-    } else if (lower === 'whoami') {
-      outputContent = (
-        <div className="text-xs sm:text-sm space-y-1">
-          <div className="text-terminal-green font-semibold text-sm">{personalInfo.fullName}</div>
-          <div className="text-terminal-text font-medium">{personalInfo.title}</div>
-          <div className="text-terminal-text-muted">{personalInfo.headline}</div>
-        </div>
-      );
-    } else if (lower === 'ls' || lower === 'dir') {
-      outputContent = (
-        <div className="text-xs sm:text-sm flex flex-wrap gap-4 text-terminal-blue font-semibold">
-          <span>about/</span>
-          <span>skills/</span>
-          <span>projects/</span>
-          <span>experience/</span>
-          <span>education/</span>
-          <span>contact/</span>
-        </div>
-      );
     } else if (lower === 'resume') {
-      outputContent = (
-        <div className="text-xs text-terminal-green">
-          Downloading resume: <a href={personalInfo.resumeUrl} download className="underline hover:text-white">Gunasekar_Resume.pdf</a>
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-green">
+          downloading{' '}
+          <a href={personalInfo.resumeUrl} download="Gunasekar_Resume.pdf" className="underline">
+            Gunasekar_Resume.pdf
+          </a>
         </div>
       );
       const a = document.createElement('a');
@@ -104,47 +131,40 @@ export const CliPrompt = () => {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-    } else if (['about', 'skills', 'projects', 'experience', 'education', 'contact'].includes(lower)) {
-      outputContent = (
-        <div className="text-xs text-terminal-green">
-          Navigating to <span className="text-terminal-blue font-semibold">{lower}/</span>...
-        </div>
-      );
-      const el = document.getElementById(lower);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }, 150);
-      }
+    } else if (SECTION_IDS.includes(lower)) {
+      output = <div className="text-xs sm:text-[13px] text-terminal-green">→ {lower}/</div>;
+      setTimeout(() => {
+        document.getElementById(lower)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
     } else if (lower.startsWith('cat ')) {
       const file = lower.slice(4).trim();
-      if (file === 'about.md') {
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-        outputContent = <div className="text-xs text-terminal-green">Viewing about.md...</div>;
-      } else if (file === 'experience.log') {
-        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
-        outputContent = <div className="text-xs text-terminal-green">Viewing experience.log...</div>;
-      } else if (file === 'education.txt') {
-        document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
-        outputContent = <div className="text-xs text-terminal-green">Viewing education.txt...</div>;
+      const map = {
+        'about.md': 'about',
+        'experience.log': 'experience',
+        'education.txt': 'education',
+      };
+      if (map[file]) {
+        output = <div className="text-xs sm:text-[13px] text-terminal-green">→ {file}</div>;
+        document.getElementById(map[file])?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        outputContent = <div className="text-xs text-terminal-red">cat: {file}: No such file or directory</div>;
+        output = (
+          <div className="text-xs sm:text-[13px] text-terminal-text-muted">
+            cat: {file}: No such file or directory
+          </div>
+        );
       }
     } else {
-      outputContent = (
-        <div className="text-xs text-terminal-red">
-          command not found: {raw}. Type <span className="text-terminal-green font-semibold">help</span> to view available commands.
+      output = (
+        <div className="text-xs sm:text-[13px] text-terminal-text-muted">
+          bash: {raw}: command not found — type{' '}
+          <span className="text-terminal-green">help</span>
         </div>
       );
     }
 
     setHistory((prev) => [
-      ...prev,
-      {
-        id: Date.now() + Math.random(),
-        cmd: raw,
-        output: outputContent,
-      },
+      ...prev.slice(-10),
+      { id: Date.now() + Math.random(), cmd: raw, output },
     ]);
     setInput('');
   };
@@ -156,112 +176,84 @@ export const CliPrompt = () => {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (cmdHistory.length === 0) return;
-      const nextIdx = historyIndex === -1 ? cmdHistory.length - 1 : Math.max(0, historyIndex - 1);
-      setHistoryIndex(nextIdx);
-      setInput(cmdHistory[nextIdx]);
+      const next = historyIndex === -1 ? cmdHistory.length - 1 : Math.max(0, historyIndex - 1);
+      setHistoryIndex(next);
+      setInput(cmdHistory[next]);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (cmdHistory.length === 0 || historyIndex === -1) return;
-      const nextIdx = historyIndex + 1;
-      if (nextIdx >= cmdHistory.length) {
+      const next = historyIndex + 1;
+      if (next >= cmdHistory.length) {
         setHistoryIndex(-1);
         setInput('');
       } else {
-        setHistoryIndex(nextIdx);
-        setInput(cmdHistory[nextIdx]);
+        setHistoryIndex(next);
+        setInput(cmdHistory[next]);
       }
     } else if (e.key === 'Tab') {
       e.preventDefault();
       const current = input.trim().toLowerCase();
       if (!current) return;
       const match = AVAILABLE_COMMANDS.find((c) => c.cmd.startsWith(current));
-      if (match) {
-        setInput(match.cmd);
-      }
+      if (match) setInput(match.cmd.split(' ')[0]);
     }
   };
 
   return (
-    <div className="cli-interaction-box">
-      {/* Interactive Command Log */}
+    <section
+      className="term-section term-section--cli"
+      aria-label="Interactive terminal prompt"
+      onClick={() => inputRef.current?.focus()}
+    >
       {history.length > 0 && (
-        <div className="cli-history-log space-y-3 mb-5">
+        <div className="space-y-2.5 mb-3">
           {history.map((entry) => (
-            <div key={entry.id} className="cli-history-entry space-y-1.5">
-              <div className="term-prompt text-xs sm:text-sm m-0">
-                <span className="term-prompt-prefix">
-                  <span className="term-prompt-user">{personalInfo.user}</span>
-                  <span className="term-prompt-at">@</span>
-                  <span className="term-prompt-host">{personalInfo.host}</span>
-                  <span className="term-prompt-symbol">:~$</span>
-                </span>
-                <span className="text-white font-medium">{entry.cmd}</span>
+            <div key={entry.id} className="space-y-1">
+              <div className="text-[13px]">
+                <span className="term-prompt-user">{personalInfo.user}</span>
+                <span className="term-prompt-at">@</span>
+                <span className="term-prompt-host">{personalInfo.host}</span>
+                <span className="term-prompt-symbol">:~$</span>
+                <span className="text-terminal-text">{entry.cmd}</span>
               </div>
-              <div className="cli-history-output pl-4 border-l-2 border-terminal-border py-1">
-                {entry.output}
-              </div>
+              <div className="pl-2 sm:pl-4">{entry.output}</div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Input Field Prompt */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           executeCommand(input);
         }}
-        className="cli-input-form"
+        className="flex items-center gap-0.5 text-[13.5px]"
       >
-        <div className="term-prompt text-xs sm:text-sm flex-1 items-center m-0">
-          <span className="term-prompt-prefix">
-            <span className="term-prompt-user">{personalInfo.user}</span>
-            <span className="term-prompt-at">@</span>
-            <span className="term-prompt-host">{personalInfo.host}</span>
-            <span className="term-prompt-symbol">:~$</span>
+        <span className="shrink-0">
+          <span className="term-prompt-user hidden sm:inline">{personalInfo.user}</span>
+          <span className="term-prompt-at hidden sm:inline">@</span>
+          <span className="term-prompt-host hidden sm:inline">{personalInfo.host}</span>
+          <span className="term-prompt-symbol">
+            <span className="hidden sm:inline">:~</span>$
           </span>
-          <div className="cli-input-wrapper flex-1 ml-1 flex items-center">
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="type 'help' or command..."
-              className="cli-command-input"
-              aria-label="Terminal command input"
-              autoComplete="off"
-              spellCheck="false"
-            />
-            <span className="term-cursor" aria-hidden="true" />
-          </div>
+        </span>
+        <div className="flex-1 min-w-0 flex items-center">
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="type 'help' (pwd, date, uname -a, cd projects, cd ~)"
+            className="cli-input"
+            aria-label="Terminal command input"
+            autoComplete="off"
+            spellCheck="false"
+          />
+          <span className="term-cursor" aria-hidden="true" />
         </div>
-
-        <button
-          type="submit"
-          className="term-btn term-btn--sm term-btn--primary"
-          title="Execute command"
-        >
-          <CornerDownLeft size={13} />
-          <span className="hidden sm:inline">Enter</span>
-        </button>
       </form>
-
-      {/* Quick Clickable Suggestions */}
-      <div className="cli-quick-pills mt-3 flex flex-wrap items-center gap-2 text-xs text-terminal-text-muted">
-        <span className="text-terminal-text-muted select-none font-mono">Quick:</span>
-        {['help', 'about', 'skills', 'projects', 'experience', 'education', 'contact', 'clear'].map((c) => (
-          <button
-            key={c}
-            type="button"
-            onClick={() => executeCommand(c)}
-            className="cli-quick-pill"
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
 

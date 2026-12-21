@@ -1,103 +1,90 @@
 import React from 'react';
-import { Folder, Download } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
+
+const ASCII_BANNER = ` ██████╗  ██╗   ██╗ ███╗   ██╗  █████╗  ███████╗ ███████╗ ██╗  ██╗  █████╗  ██████╗ 
+██╔════╝  ██║   ██║ ████╗  ██║ ██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██╔╝ ██╔══██╗ ██╔══██╗
+██║  ███╗ ██║   ██║ ██╔██╗ ██║ ███████║ ███████╗ █████╗   █████╔╝  ███████║ ██████╔╝
+██║   ██║ ██║   ██║ ██║╚██╗██║ ██╔══██║ ╚════██║ ██╔══╝   ██╔═██╗  ██╔══██║ ██╔══██╗
+╚██████╔╝ ╚██████╔╝ ██║ ╚████║ ██║  ██║ ███████║ ███████╗ ██║  ██╗ ██║  ██║ ██║  ██║
+ ╚═════╝   ╚═════╝  ╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚══════╝ ╚══════╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝`;
+
+const DIRS = ['about', 'skills', 'projects', 'experience', 'education', 'contact'];
 
 export const HomeSection = () => {
   const scrollTo = (id) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <section id="home" className="term-section pt-2">
-      {/* 1. whoami command */}
+    <section id="home" className="term-section term-section--hero">
+      <div className="ascii-banner-wrap" aria-hidden="true">
+        <pre className="ascii-banner">{ASCII_BANNER}</pre>
+      </div>
+
       <div className="term-prompt">
-        <span className="term-prompt-prefix">
-          <span className="term-prompt-user">{personalInfo.user}</span>
-          <span className="term-prompt-at">@</span>
-          <span className="term-prompt-host">{personalInfo.host}</span>
-          <span className="term-prompt-symbol">:~$</span>
-        </span>
+        <span className="term-prompt-user">{personalInfo.user}</span>
+        <span className="term-prompt-at">@</span>
+        <span className="term-prompt-host">{personalInfo.host}</span>
+        <span className="term-prompt-symbol">:~$</span>
         <span className="term-prompt-cmd">whoami</span>
       </div>
 
-      <div className="home-profile-block mb-9 pl-2 sm:pl-4">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      <div className="space-y-2 mb-7 pl-0 sm:pl-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-terminal-text tracking-tight">
           {personalInfo.fullName}
         </h1>
-        <div className="text-terminal-green font-semibold text-base sm:text-lg mt-2 font-mono">
+        <p className="text-sm sm:text-base text-terminal-green">
           {personalInfo.title}
-        </div>
-        <p className="text-terminal-text-muted mt-4 max-w-2xl text-sm sm:text-base leading-relaxed">
+          <span className="text-terminal-text-muted"> — {personalInfo.location}</span>
+        </p>
+        <p className="text-sm text-terminal-text-muted max-w-2xl leading-relaxed pt-1">
           {personalInfo.headline}
         </p>
       </div>
 
-      {/* 2. ls command */}
-      <div className="term-prompt">
-        <span className="term-prompt-prefix">
-          <span className="term-prompt-user">{personalInfo.user}</span>
-          <span className="term-prompt-at">@</span>
-          <span className="term-prompt-host">{personalInfo.host}</span>
-          <span className="term-prompt-symbol">:~$</span>
-        </span>
+      <div className="term-prompt mb-2.5">
+        <span className="term-prompt-user">{personalInfo.user}</span>
+        <span className="term-prompt-at">@</span>
+        <span className="term-prompt-host">{personalInfo.host}</span>
+        <span className="term-prompt-symbol">:~$</span>
         <span className="term-prompt-cmd">ls</span>
       </div>
 
-      <div className="home-directories-grid mb-9 pl-2 sm:pl-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5 sm:gap-4 text-xs sm:text-sm">
-          {[
-            { id: 'about', name: 'about/' },
-            { id: 'skills', name: 'skills/' },
-            { id: 'projects', name: 'projects/' },
-            { id: 'experience', name: 'experience/' },
-            { id: 'education', name: 'education/' },
-            { id: 'contact', name: 'contact/' },
-          ].map((dir) => (
-            <button
-              key={dir.id}
-              type="button"
-              onClick={() => scrollTo(dir.id)}
-              className="term-dir-item flex items-center gap-2.5 p-3.5 rounded-[7px] border border-terminal-border bg-terminal-panel hover:border-terminal-blue text-terminal-blue font-semibold text-left transition-colors"
-              style={{ padding: '14px 18px' }}
-            >
-              <Folder size={15} className="text-terminal-blue shrink-0" />
-              <span>{dir.name}</span>
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 mb-7 pl-0 sm:pl-2 text-sm">
+        {DIRS.map((dir) => (
+          <button
+            key={dir}
+            type="button"
+            onClick={() => scrollTo(dir)}
+            className="text-terminal-green hover:underline font-medium"
+          >
+            {dir}/
+          </button>
+        ))}
       </div>
 
-      {/* 3. CTA Buttons */}
-      <div className="home-cta-actions flex flex-wrap items-center gap-4 sm:gap-5 pl-2 sm:pl-4 pt-3">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pl-0 sm:pl-2">
         <button
           type="button"
           onClick={() => scrollTo('projects')}
-          className="term-btn term-btn--primary"
-          style={{ padding: '13px 26px', fontSize: '14px' }}
+          className="term-link term-link--accent"
         >
-          [ View Projects ]
+          view projects
         </button>
-
         <button
           type="button"
           onClick={() => scrollTo('contact')}
-          className="term-btn"
-          style={{ padding: '13px 26px', fontSize: '14px' }}
+          className="term-link"
         >
-          [ Contact ]
+          contact
         </button>
-
         <a
           href={personalInfo.resumeUrl}
           download="Gunasekar_Resume.pdf"
-          className="term-btn term-btn--blue"
-          style={{ padding: '13px 26px', fontSize: '14px' }}
+          className="term-link"
         >
-          <Download size={15} />
-          [ Resume ]
+          resume.pdf
         </a>
       </div>
     </section>

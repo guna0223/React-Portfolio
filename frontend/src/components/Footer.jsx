@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 export const Footer = () => {
@@ -8,37 +7,24 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="term-section mt-10 pt-8 pb-14 border-t border-terminal-border text-xs sm:text-sm">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
-        <div>
-          <div className="term-prompt m-0">
-            <span className="term-prompt-prefix">
-              <span className="term-prompt-user">{personalInfo.user}</span>
-              <span className="term-prompt-at">@</span>
-              <span className="term-prompt-host">{personalInfo.host}</span>
-              <span className="term-prompt-symbol">:~$</span>
-            </span>
+    <footer className="term-section term-section--footer">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-1">
+          <div className="term-prompt mb-0 text-xs">
+            <span className="term-prompt-user">{personalInfo.user}</span>
+            <span className="term-prompt-at">@</span>
+            <span className="term-prompt-host">{personalInfo.host}</span>
+            <span className="term-prompt-symbol">:~$</span>
             <span className="term-prompt-cmd">exit 0</span>
           </div>
-          <div className="text-terminal-text-muted mt-2 text-xs font-mono">
-            [Process completed] · Gunasekar D © {new Date().getFullYear()} · All rights reserved.
-          </div>
+          <p className="text-xs text-terminal-text-muted">
+            © {new Date().getFullYear()} {personalInfo.fullName}
+          </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <span className="text-terminal-text-muted text-xs hidden md:inline font-mono">
-            Designed with Linux CLI aesthetic
-          </span>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="term-btn term-btn--sm"
-            title="Return to top"
-          >
-            <ArrowUp size={13} />
-            <span>Top</span>
-          </button>
-        </div>
+        <button type="button" onClick={scrollToTop} className="term-link self-start sm:self-auto">
+          top
+        </button>
       </div>
     </footer>
   );
