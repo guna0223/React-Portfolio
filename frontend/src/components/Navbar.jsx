@@ -3,13 +3,13 @@ import { Download } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 const NAV_COMMANDS = [
-  { index: 0, id: 'whoami', label: 'whoami' },
-  { index: 1, id: 'about', label: 'about' },
-  { index: 2, id: 'skills', label: 'skills' },
-  { index: 3, id: 'projects', label: 'projects' },
-  { index: 4, id: 'experience', label: 'experience' },
-  { index: 5, id: 'education', label: 'education' },
-  { index: 6, id: 'contact', label: 'contact' },
+  // { index: 0, id: 'whoami', label: 'whoami' },
+  // { index: 1, id: 'about', label: 'about' },
+  // { index: 2, id: 'skills', label: 'skills' },
+  // { index: 3, id: 'projects', label: 'projects' },
+  // { index: 4, id: 'experience', label: 'experience' },
+  // { index: 5, id: 'education', label: 'education' },
+  // { index: 6, id: 'contact', label: 'contact' },
 ];
 
 const formatClock = (date) => {

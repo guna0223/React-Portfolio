@@ -2,27 +2,27 @@
 
 /* ==========================================================================
    SINGLE BORDERED LINUX TERMINAL
-   Palette: Soft Warm Ivory #f3eee9 | Deep Charcoal Black #171717
+   Palette: Deep Charcoal Black #171717 | Pure White #ffffff
    ========================================================================== */
 
 @theme {
-  --color-ivory: #f3eee9;
-  --color-ivory-deep: #e9e1d9;
-  --color-ink: #171717;
-  --color-ink-muted: rgba(23, 23, 23, 0.65);
-  --color-ink-dim: rgba(23, 23, 23, 0.42);
-  --color-ink-line: rgba(23, 23, 23, 0.16);
+  --color-ivory: #171717;
+  --color-ivory-deep: #212121;
+  --color-ink: #ffffff;
+  --color-ink-muted: rgba(255, 255, 255, 0.72);
+  --color-ink-dim: rgba(255, 255, 255, 0.48);
+  --color-ink-line: rgba(255, 255, 255, 0.16);
 
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --ivory: #f3eee9;
-  --ivory-deep: #e9e1d9;
-  --ink: #171717;
-  --ink-muted: rgba(23, 23, 23, 0.65);
-  --ink-dim: rgba(23, 23, 23, 0.42);
-  --line: rgba(23, 23, 23, 0.16);
+  --ivory: #171717;
+  --ivory-deep: #212121;
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.72);
+  --ink-dim: rgba(255, 255, 255, 0.48);
+  --line: rgba(255, 255, 255, 0.16);
 
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
 }
@@ -86,7 +86,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(23, 23, 23, 0.25);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -537,12 +537,12 @@
 }
 
 .toast-message {
-  color: rgba(243, 238, 233, 0.78);
+  color: rgba(23, 23, 23, 0.78);
   font-size: 11.5px;
 }
 
 .toast-close {
-  color: rgba(243, 238, 233, 0.65);
+  color: rgba(23, 23, 23, 0.65);
   padding: 2px;
 }
 
